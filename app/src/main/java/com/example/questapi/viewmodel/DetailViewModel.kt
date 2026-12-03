@@ -3,7 +3,6 @@
 package com.example.questapi.viewmodel
 
 import android.annotation.SuppressLint
-import android.net.http.HttpException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,13 +14,15 @@ import com.example.questapi.repositori.RepositoryDataSiswa
 import com.example.questapi.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import kotlinx.serialization.InternalSerializationApi
+import retrofit2.HttpException
 import retrofit2.Response
+import java.io.IOException
 
 
-sealed interface StatusDetail{
-    data class Success(val detailSiswa: DataSiswa) : StatusDetail
-    object Error : StatusDetail
-    object Loading : StatusDetail
+sealed interface StatusUIDetail {
+    data class Success(val satuSiswa: DataSiswa) : StatusUIDetail
+    object Error : StatusUIDetail
+    object Loading : StatusUIDetail
 }
 
 class DetailViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
@@ -37,12 +38,11 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
             statusUIDetail = try {
                 StatusUIDetail.Success(satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
             }
-            catch (e: IDException) {
+            catch (e: IOException) {
                 StatusUIDetail.Error
             }
             catch (e: HttpException) {
-
-                statusUIDetail.Error
+                StatusUIDetail.Error
             }
         }
     }

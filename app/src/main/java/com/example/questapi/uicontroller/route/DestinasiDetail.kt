@@ -5,6 +5,6 @@ import com.example.questapi.R
 object DestinasiDetail: DestinasiNavigasi {
     override val route = "detail_siswa"
     override val titleRes = R.string.detail_siswa
-    const val siswaIdArg = "siswaId"
-    val routeWithArgs = "$route/{$siswaIdArg}"
+    const val itemIdArg = "IdSiswa"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }
