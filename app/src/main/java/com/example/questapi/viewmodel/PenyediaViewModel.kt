@@ -18,4 +18,10 @@ object PenyediaViewModel {
         initializer { EntryViewModel(aplikasiDataSiswa().container
             .repositoryDataSiswa) }
     }
+
+    fun CreationExtras.aplikasiDataSiswa():AplikasiDataSiswa = (
+            this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
+                    as AplikasiDataSiswa
+            )
+
 }
