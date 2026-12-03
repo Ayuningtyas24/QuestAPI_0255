@@ -3,6 +3,7 @@ package com.example.questapi.apiservice
 import android.R.attr.id
 import com.example.questapi.modeldata.DataSiswa
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -25,5 +26,6 @@ interface ServiceApiSiswa {
         suspend fun editStatusSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa):retrofit2
         .Response<Void>
 
-
+        @DELETE("deleteTM.php/{id}")
+        suspend fun hapusStatusSiswa(@Query("id") id: Int):retrofit2.Response<Void>
 }
