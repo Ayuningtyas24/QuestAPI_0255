@@ -5,6 +5,7 @@ import com.example.questapi.modeldata.DataSiswa
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -20,7 +21,9 @@ interface ServiceApiSiswa {
         suspend fun getStatusSiswa(@Query("id") id: Int): DataSiswa
 
 
-        @GET("updateTM.php/{id}")
-        suspend fun updateSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa):retrofit2
+        @PUT("editTM.php/{id}")
+        suspend fun editStatusSiswa(@Query("id") id: Int, @Body dataSiswa: DataSiswa):retrofit2
         .Response<Void>
+
+
 }
