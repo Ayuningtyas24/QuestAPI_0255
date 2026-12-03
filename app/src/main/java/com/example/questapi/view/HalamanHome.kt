@@ -1,6 +1,7 @@
 package com.example.questapi.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,6 +45,7 @@ import com.example.questapi.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory =
         PenyediaViewModel.Factory)
@@ -78,6 +80,7 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::getSiswa,
             modifier = modifier
                 .padding(innerPadding)
@@ -89,6 +92,7 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -100,7 +104,7 @@ fun HomeBody(
             is StatusUiSiswa.Loading -> LoadingScreen()
             is StatusUiSiswa.Success -> DataSiswa(
                 itemSiswa = statusUiSiswa.data,
-                onSiswaClick = {}
+                onSiswaClick = { onSiswaClick(it.id) }
             )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
@@ -140,7 +144,7 @@ fun ErrorScreen(
 @Composable
 fun DataSiswa(
     itemSiswa : List<DataSiswa>,
-    onSiswaClick: () -> Unit,
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
@@ -150,6 +154,7 @@ fun DataSiswa(
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen
                         .padding_small))
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
