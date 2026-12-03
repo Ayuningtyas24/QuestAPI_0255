@@ -2,7 +2,18 @@
 
 package com.example.questapi.viewmodel
 
+import android.annotation.SuppressLint
+import android.net.http.HttpException
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.questapi.modeldata.DataSiswa
+import com.example.questapi.repositori.RepositoryDataSiswa
+import com.example.questapi.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
 import kotlinx.serialization.InternalSerializationApi
 
 
@@ -10,4 +21,14 @@ sealed interface StatusDetail{
     data class Success(val detailSiswa: DataSiswa) : StatusDetail
     object Error : StatusDetail
     object Loading : StatusDetail
+}
+
+class DetailViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
+        private set
+
+    init {
+        getSatuSiswa()
+    }
 }
