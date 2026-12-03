@@ -1,4 +1,4 @@
-package com.example.questapi.viewmodel
+package com.example.questapi.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.questapi.R
 import com.example.questapi.modeldata.DataSiswa
-import com.example.questapi.view.SiswaTopAppBar
+import com.example.questapi.viewmodel.DetailViewModel
+import com.example.questapi.viewmodel.PenyediaViewModel
+import com.example.questapi.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
